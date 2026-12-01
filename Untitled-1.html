@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALPHA FOX // Streetwear Culture & Apparel</title>
+
+  <!-- [PARTY 1] Tailwind CSS, Fonts & Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#0a0a0a',
+              dark: '#121212',
+              card: '#1a1a1a',
+              border: '#2a2a2a',
+              accent: '#ff3333',
+              accentHover: '#e62e2e',
+              neon: '#ccff00',
+              gray: '#888888'
+            }
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body: ['Space Grotesk', 'sans-serif']
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' }
+            }
+          },
+          animation: {
+            marquee: 'marquee 25s linear infinite'
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff3333; }
+    ::selection { background-color: #2c0092; color: #ff0000; }
+  </style>
+</head>
+<body class="bg-brand-black text-gray-100 font-body antialiased selection:bg-brand-accent selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+  <!-- [PARTY 2] Top Announcement Bar, Header & Mobile Menu -->
+  <div class="bg-brand-accent text-black font-bold text-xs uppercase tracking-widest py-2 overflow-hidden border-b border-black">
+    <div class="whitespace-nowrap flex animate-marquee space-x-8">
+      <span>⚡ FREE SHIPPING ACROSS ALL TUNISIA ON ORDERS OVER 150 TND ✦</span>
+      <span>⚡ ALPHA FOX // AUTHENTIC STREETWEAR & OVERSIZED DROPS ✦</span>
+      <span>⚡ CASH ON DELIVERY AVAILABLE IN ALL 24 GOVERNORATES ✦</span>
+      <span>⚡ USE CODE "STREET10" FOR 10% OFF YOUR FIRST ORDER ✦</span>
+      <span>⚡ FREE SHIPPING ACROSS ALL TUNISIA ON ORDERS OVER 150 TND ✦</span>
+      <span>⚡ ALPHA FOX // AUTHENTIC STREETWEAR & OVERSIZED DROPS ✦</span>
+      <span>⚡ CASH ON DELIVERY AVAILABLE IN ALL 24 GOVERNORATES ✦</span>
+      <span>⚡ USE CODE "STREET10" FOR 10% OFF YOUR FIRST ORDER ✦</span>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-brand-black/90 backdrop-blur-md border-b border-brand-border/60 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <div class="flex items-center space-x-4">
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden text-gray-300 hover:text-white focus:outline-none" aria-label="Open menu">
+            <i data-lucide="menu" class="w-7 h-7"></i>
+          </button>
+
+          <a href="#" class="flex items-center space-x-2 group">
+            <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-tighter text-white group-hover:text-brand-accent transition-colors duration-200">
+              ALPHA<span class="text-brand-accent group-hover:text-white">FOX</span>
+            </span>
+            <span class="hidden sm:inline-block text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 bg-brand-border text-brand-neon rounded">
+              HQ
+            </span>
+          </a>
+        </div>
+
+        <nav class="hidden lg:flex items-center space-x-8 font-medium text-sm tracking-wide">
+          <button onclick="filterCategory('all')" class="text-gray-300 hover:text-brand-accent transition-colors">ALL DROPS</button>
+          <button onclick="filterCategory('tees')" class="text-gray-300 hover:text-brand-accent transition-colors">OVERSIZED TEES</button>
+          <button onclick="filterCategory('hoodies')" class="text-gray-300 hover:text-brand-accent transition-colors">HOODIES & SWEATS</button>
+          <button onclick="filterCategory('pants')" class="text-gray-300 hover:text-brand-accent transition-colors">CARGO & PANTS</button>
+          <button onclick="filterCategory('accessories')" class="text-gray-300 hover:text-brand-accent transition-colors">ACCESSORIES</button>
+        </nav>
+
+        <div class="flex items-center space-x-3 sm:space-x-5">
+          <button onclick="toggleSearchModal()" class="p-2 text-gray-300 hover:text-white hover:bg-brand-card rounded-full transition-all" title="Search">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Protected Admin Trigger -->
+          <button onclick="requestAdminAccess()" class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 text-xs font-bold bg-brand-card hover:bg-brand-border border border-brand-border text-brand-neon hover:text-white rounded-lg transition-all" title="Locked Admin Panel">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span>ADMIN</span>
+          </button>
+
+          <button onclick="toggleWishlistDrawer()" class="relative p-2 text-gray-300 hover:text-white hover:bg-brand-card rounded-full transition-all" title="Wishlist">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span id="wishlistBadge" class="absolute top-0 right-0 w-4 h-4 bg-brand-accent text-white text-[10px] font-bold rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+
+          <button onclick="toggleCartDrawer()" class="relative flex items-center bg-brand-accent hover:bg-brand-accentHover text-white px-3 sm:px-4 py-2 rounded-lg font-bold text-sm shadow-lg shadow-brand-accent/20 transition-all transform active:scale-95">
+            <i data-lucide="shopping-bag" class="w-5 h-5 sm:mr-2"></i>
+            <span class="hidden sm:inline">CART</span>
+            <span id="cartCountBadge" class="ml-2 bg-black text-white text-xs px-2 py-0.5 rounded-full font-extrabold">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="fixed inset-0 z-50 transform -translate-x-full transition-transform duration-300 lg:hidden">
+    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleMobileMenu()"></div>
+    <div class="relative w-4/5 max-w-sm bg-brand-dark h-full p-6 shadow-2xl flex flex-col justify-between border-r border-brand-border">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-brand-border">
+          <span class="font-display font-bold text-xl text-white">ALPHA FOX</span>
+          <button onclick="toggleMobileMenu()" class="text-gray-400 hover:text-white">
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+        <nav class="mt-8 flex flex-col space-y-5 text-lg font-bold">
+          <button onclick="filterCategory('all'); toggleMobileMenu()" class="text-left text-gray-200 hover:text-brand-accent">ALL DROPS</button>
+          <button onclick="filterCategory('tees'); toggleMobileMenu()" class="text-left text-gray-200 hover:text-brand-accent">OVERSIZED TEES</button>
+          <button onclick="filterCategory('hoodies'); toggleMobileMenu()" class="text-left text-gray-200 hover:text-brand-accent">HOODIES & SWEATS</button>
+          <button onclick="filterCategory('pants'); toggleMobileMenu()" class="text-left text-gray-200 hover:text-brand-accent">CARGO & PANTS</button>
+          <button onclick="filterCategory('accessories'); toggleMobileMenu()" class="text-left text-gray-200 hover:text-brand-accent">ACCESSORIES</button>
+
+          <hr class="border-brand-border my-4">
+
+          <button onclick="toggleMobileMenu(); requestAdminAccess()" class="text-left text-brand-neon flex items-center space-x-2">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span>ADMIN PANEL</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="text-xs text-gray-500 space-y-2 border-t border-brand-border pt-4">
+        <p>⚡ Fast delivery anywhere in Tunisia</p>
+        <p>📞 Contact: +216 46 918 366</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- [PARTY 3] Hero, Features Bar & Catalog -->
+  <section class="relative bg-brand-dark border-b border-brand-border overflow-hidden min-h-[85vh] flex items-center">
+    <div class="absolute inset-0 z-0">
+      <img src="https://cdn.shopify.com/s/files/1/0718/8493/1389/files/what-is-a-streetwear-aesthetic-editorial-hero-refresh.jpg?v=1787911411" alt="Streetwear Urban Background" class="w-full h-full object-cover object-center opacity-30 grayscale filter contrast-125">
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/60 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center space-x-2 bg-brand-accent/20 border border-brand-accent text-brand-accent px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-brand-accent animate-ping"></span>
+          <span>SEASON 01 // TUNISIA DROP</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight text-white leading-none mb-6">
+          REDEFINE YOUR <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent via-white to-brand-neon">STREET STYLE</span>
+        </h1>
+
+        <p class="text-gray-300 text-base sm:text-lg mb-8 leading-relaxed max-w-xl font-light">
+          High-end oversized cuts, heavyweight fabrics, and limited urban garments tailored for the bold. Designed for Tunisia's fashion movement.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <a href="#catalog" class="px-8 py-4 bg-brand-accent hover:bg-brand-accentHover text-white font-bold rounded-lg uppercase tracking-wider text-sm transition-all transform hover:-translate-y-0.5 shadow-lg shadow-brand-accent/30">
+            SHOP THE DROP
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-brand-border bg-brand-black py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="p-4 border border-brand-border/40 rounded-xl bg-brand-dark/50">
+          <i data-lucide="truck" class="w-7 h-7 text-brand-accent mx-auto mb-2"></i>
+          <h3 class="font-bold text-sm text-white uppercase">Fast Delivery</h3>
+          <p class="text-xs text-gray-400 mt-1">24-48 Hours all over Tunisia</p>
+        </div>
+        <div class="p-4 border border-brand-border/40 rounded-xl bg-brand-dark/50">
+          <i data-lucide="shield-check" class="w-7 h-7 text-brand-neon mx-auto mb-2"></i>
+          <h3 class="font-bold text-sm text-white uppercase">Premium Quality</h3>
+          <p class="text-xs text-gray-400 mt-1">100% Heavyweight Cotton</p>
+        </div>
+        <div class="p-4 border border-brand-border/40 rounded-xl bg-brand-dark/50">
+          <i data-lucide="banknote" class="w-7 h-7 text-brand-accent mx-auto mb-2"></i>
+          <h3 class="font-bold text-sm text-white uppercase">Cash On Delivery</h3>
+          <p class="text-xs text-gray-400 mt-1">Pay when you receive your order</p>
+        </div>
+        <div class="p-4 border border-brand-border/40 rounded-xl bg-brand-dark/50">
+          <i data-lucide="refresh-cw" class="w-7 h-7 text-brand-neon mx-auto mb-2"></i>
+          <h3 class="font-bold text-sm text-white uppercase">Easy Exchanges</h3>
+          <p class="text-xs text-gray-400 mt-1">7 Days hassle-free exchange</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-grow w-full">
+    <div class="flex flex-col md:flex-row md:items-center justify-between pb-8 border-b border-brand-border gap-6">
+      <div>
+        <h2 class="font-display text-3xl font-bold uppercase text-white tracking-tight">CURATED CATALOG</h2>
+        <p class="text-xs text-gray-400 mt-1" id="productCountLabel">Showing all available streetwear drops</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center space-x-1 bg-brand-dark p-1 rounded-lg border border-brand-border overflow-x-auto max-w-full">
+          <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn px-3 py-1.5 text-xs font-bold rounded-md bg-brand-accent text-white transition-all">ALL</button>
+          <button onclick="filterCategory('tees')" id="btn-cat-tees" class="cat-btn px-3 py-1.5 text-xs font-bold rounded-md text-gray-400 hover:text-white transition-all">TEES</button>
+          <button onclick="filterCategory('hoodies')" id="btn-cat-hoodies" class="cat-btn px-3 py-1.5 text-xs font-bold rounded-md text-gray-400 hover:text-white transition-all">HOODIES</button>
+          <button onclick="filterCategory('pants')" id="btn-cat-pants" class="cat-btn px-3 py-1.5 text-xs font-bold rounded-md text-gray-400 hover:text-white transition-all">PANTS</button>
+          <button onclick="filterCategory('accessories')" id="btn-cat-accessories" class="cat-btn px-3 py-1.5 text-xs font-bold rounded-md text-gray-400 hover:text-white transition-all">ACC</button>
+        </div>
+
+        <select id="sortSelect" onchange="applySorting()" class="bg-brand-dark text-gray-300 text-xs font-bold px-3 py-2 rounded-lg border border-brand-border focus:outline-none focus:border-brand-accent">
+          <option value="default">Sort by: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name">Name (A-Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="searchFilterIndicator" class="hidden mt-4 flex items-center justify-between bg-brand-card border border-brand-border p-3 rounded-lg">
+      <span class="text-xs text-gray-300">Filtered by keyword: <strong id="searchKeyword" class="text-brand-accent"></strong></span>
+      <button onclick="clearSearch()" class="text-xs text-gray-400 hover:text-white flex items-center gap-1">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i> Clear Filter
+      </button>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-8"></div>
+
+    <div id="emptyState" class="hidden py-20 text-center">
+      <i data-lucide="package-x" class="w-16 h-16 text-gray-600 mx-auto mb-4"></i>
+      <h3 class="text-xl font-bold text-white mb-2">No streetwear drops found</h3>
+      <p class="text-gray-400 text-sm mb-6">Try adjusting your filters or search query.</p>
+      <button onclick="resetFilters()" class="px-6 py-2.5 bg-brand-accent text-white font-bold text-xs uppercase rounded-lg">Reset All Filters</button>
+    </div>
+  </main>
+
+  <footer class="bg-brand-dark border-t border-brand-border py-12 text-gray-400 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div class="space-y-4">
+          <h3 class="font-display font-extrabold text-2xl text-white tracking-tighter">ALPHA<span class="text-brand-accent">FOX</span></h3>
+          <p class="text-xs leading-relaxed text-gray-400">
+            Tunisia's premier streetwear destination for modern oversized apparel, graphic tees, heavyweight hoodies, and urban culture accessories.
+          </p>
+          <div class="flex space-x-3 pt-2">
+            <a href="#" class="w-9 h-9 rounded-full bg-brand-card flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-brand-card flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-brand-card flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all"><i data-lucide="music-2" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white uppercase text-xs tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="filterCategory('tees')" class="hover:text-brand-accent transition-colors">Oversized Tees</button></li>
+            <li><button onclick="filterCategory('hoodies')" class="hover:text-brand-accent transition-colors">Hoodies & Sweats</button></li>
+            <li><button onclick="filterCategory('pants')" class="hover:text-brand-accent transition-colors">Cargo Pants</button></li>
+            <li><button onclick="requestAdminAccess()" class="text-brand-neon hover:underline">Admin Management Studio</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white uppercase text-xs tracking-wider mb-4">Customer Care</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#" class="hover:text-brand-accent transition-colors">Size Guide & Fitting</a></li>
+            <li><a href="#" class="hover:text-brand-accent transition-colors">Shipping & Delivery Rates</a></li>
+            <li><a href="#" class="hover:text-brand-accent transition-colors">7-Day Returns & Exchange</a></li>
+            <li><a href="#" class="hover:text-brand-accent transition-colors">Track Order Status</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white uppercase text-xs tracking-wider mb-4">Newsletter VIP Drop</h4>
+          <p class="text-xs text-gray-400 mb-3">Subscribe to get notified first for new drop releases.</p>
+          <form onsubmit="subscribeNewsletter(event)" class="flex flex-col space-y-2">
+            <input type="email" placeholder="Your email address" required class="bg-brand-card border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-accent">
+            <button type="submit" class="bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-xs py-2 rounded-lg transition-all uppercase">GET NOTIFIED</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="border-t border-brand-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500">
+        <p>© <span id="currentYear"></span> ALPHA FOX STREETWEAR. All rights reserved.</p>
+        <p class="mt-2 sm:mt-0">Crafted for Streetwear Enthusiasts in Tunisia 🇹🇳</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- [PARTY 4] Search, Wishlist, Quick View, Cart & Checkout Modals/Drawers -->
+  <div id="searchModal" class="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 hidden">
+    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleSearchModal()"></div>
+    <div class="relative bg-brand-dark border border-brand-border rounded-2xl max-w-lg w-full p-5 shadow-2xl z-10">
+      <div class="flex items-center space-x-3">
+        <i data-lucide="search" class="w-5 h-5 text-brand-accent"></i>
+        <input id="searchModalInput" type="text" placeholder="Search drops (e.g., Alpha Fox, Hoodie, Cargo)..." onkeydown="if(event.key==='Enter') runModalSearch()" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-brand-accent">
+        <button onclick="runModalSearch()" class="bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold px-4 py-2.5 rounded-lg uppercase">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="wishlistDrawer" class="fixed inset-0 z-50 transform translate-x-full transition-transform duration-300">
+    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleWishlistDrawer()"></div>
+    <div class="relative w-full max-w-md bg-brand-dark h-full ml-auto shadow-2xl flex flex-col justify-between border-l border-brand-border">
+      <div class="p-6 border-b border-brand-border flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="heart" class="w-5 h-5 text-brand-accent"></i>
+          <h3 class="font-display font-bold text-lg text-white uppercase">Saved Drops</h3>
+        </div>
+        <button onclick="toggleWishlistDrawer()" class="text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <div id="wishlistItemsList" class="p-6 flex-grow overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <div id="quickViewModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" onclick="closeQuickView()"></div>
+    <div class="relative bg-brand-dark border border-brand-border rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl z-10 my-8 max-h-[95vh] overflow-y-auto">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 text-gray-400 hover:text-white z-10 bg-black/50 p-2 rounded-full">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div class="bg-brand-card relative aspect-square flex items-center justify-center overflow-hidden">
+          <img id="qvImage" src="" alt="" class="w-full h-full object-cover">
+          <span id="qvBadge" class="absolute top-4 left-4 bg-brand-accent text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded"></span>
+        </div>
+
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-brand-neon uppercase tracking-wider mb-1" id="qvCategory">CATEGORY</div>
+            <h3 class="text-2xl font-display font-extrabold text-white mb-3" id="qvTitle">Product Title</h3>
+            <div class="flex items-baseline space-x-3 mb-6">
+              <span class="text-2xl font-bold text-brand-accent" id="qvPrice">0.000 TND</span>
+              <span class="text-sm text-gray-500 line-through" id="qvOriginalPrice"></span>
+            </div>
+
+            <p class="text-xs text-gray-300 leading-relaxed mb-6" id="qvDescription"></p>
+
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-xs font-bold uppercase text-gray-300">Select Size</label>
+                <span class="text-[11px] text-gray-400 cursor-pointer underline hover:text-white" onclick="showToast('Oversized fit - order your regular size')">Fit Guide</span>
+              </div>
+              <div class="flex flex-wrap gap-2" id="qvSizesContainer"></div>
+            </div>
+
+            <div class="text-xs mb-6 text-gray-400 flex items-center space-x-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="qvStock">In Stock</span>
+            </div>
+          </div>
+
+          <button onclick="addQuickViewToCart()" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white py-3.5 rounded-lg font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center space-x-2">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>ADD TO CART</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cartDrawer" class="fixed inset-0 z-50 transform translate-x-full transition-transform duration-300">
+    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleCartDrawer()"></div>
+    <div class="relative w-full max-w-md bg-brand-dark h-full ml-auto shadow-2xl flex flex-col justify-between border-l border-brand-border">
+      <div class="p-6 border-b border-brand-border flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-accent"></i>
+          <h3 class="font-display font-bold text-lg text-white uppercase">Your Bag</h3>
+        </div>
+        <button onclick="toggleCartDrawer()" class="text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <div class="bg-brand-card p-4 border-b border-brand-border">
+        <div class="flex justify-between text-xs font-bold text-gray-300 mb-1">
+          <span id="freeShippingText">Spend 150 TND for Free Delivery</span>
+          <span id="freeShippingPercentage">0%</span>
+        </div>
+        <div class="w-full bg-brand-border h-2 rounded-full overflow-hidden">
+          <div id="freeShippingBar" class="bg-brand-accent h-full w-0 transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <div id="cartItemsList" class="p-6 flex-grow overflow-y-auto space-y-4"></div>
+
+      <div class="p-6 border-t border-brand-border bg-brand-card/50 space-y-4">
+        <div class="flex space-y-0 space-x-2">
+          <input type="text" id="couponInput" placeholder="Promo code (e.g. STREET10)" class="flex-grow bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none uppercase">
+          <button onclick="applyCoupon()" class="bg-brand-border hover:bg-gray-700 text-white px-3 py-2 rounded-lg text-xs font-bold">APPLY</button>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between text-gray-400">
+            <span>Subtotal</span>
+            <span id="cartSubtotal" class="font-bold text-white">0.000 TND</span>
+          </div>
+          <div class="flex justify-between text-gray-400">
+            <span>Discount</span>
+            <span id="cartDiscount" class="font-bold text-brand-accent">-0.000 TND</span>
+          </div>
+          <div class="flex justify-between text-gray-400">
+            <span>Estimated Shipping</span>
+            <span id="cartShipping" class="font-bold text-white">7.000 TND</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-brand-border">
+            <span>Total</span>
+            <span id="cartTotal" class="text-brand-accent font-display text-lg">0.000 TND</span>
+          </div>
+        </div>
+
+        <button onclick="openCheckoutModal()" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white py-4 rounded-lg font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center space-x-2 shadow-lg shadow-brand-accent/20">
+          <span>PROCEED TO CHECKOUT</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="checkoutModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" onclick="closeCheckoutModal()"></div>
+    <div class="relative bg-brand-dark border border-brand-border rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <h3 class="font-display text-2xl font-extrabold text-white uppercase mb-2">COMPLETE YOUR ORDER</h3>
+      <p class="text-xs text-gray-400 mb-6">Cash on Delivery / Local Courier Dispatch</p>
+
+      <form onsubmit="submitOrder(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Full Name</label>
+            <input type="text" required class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-xs text-white focus:border-brand-accent outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Phone Number</label>
+            <input type="tel" placeholder="+216 46 918 366" required class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-xs text-white focus:border-brand-accent outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Governorate (Wilaya)</label>
+          <select required class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-xs text-white focus:border-brand-accent outline-none">
+            <option value="">Select Governorate</option>
+            <option value="Tunis">Tunis</option>
+            <option value="Ariana">Ariana</option>
+            <option value="Ben Arous">Ben Arous</option>
+            <option value="Manouba">Manouba</option>
+            <option value="Sousse">Sousse</option>
+            <option value="Sfax">Sfax</option>
+            <option value="Monastir">Monastir</option>
+            <option value="Bizerte">Bizerte</option>
+            <option value="Nabeul">Nabeul</option>
+            <option value="Gabes">Gabes</option>
+            <option value="Other">Other Governorate</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Detailed Delivery Address</label>
+          <textarea rows="2" placeholder="Street name, building, apartment..." required class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-xs text-white focus:border-brand-accent outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 uppercase mb-2">Payment Method</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="border border-brand-accent bg-brand-accent/10 rounded-lg p-3 flex items-center space-x-2 cursor-pointer">
+              <input type="radio" name="payment" value="cod" checked class="text-brand-accent focus:ring-0">
+              <span class="text-xs font-bold text-white">Cash on Delivery</span>
+            </label>
+            <label class="border border-brand-border bg-brand-card rounded-lg p-3 flex items-center space-x-2 cursor-pointer opacity-70">
+              <input type="radio" name="payment" value="card" disabled>
+              <span class="text-xs font-bold text-gray-400">Card (Coming Soon)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-brand-card p-4 rounded-lg border border-brand-border space-y-1 text-xs text-gray-300 mt-4">
+          <div class="flex justify-between">
+            <span>Order Final Total:</span>
+            <span id="checkoutTotal" class="font-bold text-brand-accent text-sm">0.000 TND</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white py-3.5 rounded-lg font-bold text-sm uppercase tracking-wider transition-all mt-4">
+          CONFIRM & PLACE ORDER
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- [PARTY 5] Admin Code Gate Modal + Admin Drawer + Toast -->
+  <div id="adminAuthModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="fixed inset-0 bg-black/85 backdrop-blur-sm" onclick="closeAdminAuthModal()"></div>
+    <div class="relative bg-brand-dark border border-brand-border rounded-2xl max-w-sm w-full p-6 shadow-2xl z-10">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-brand-border">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="shield-alert" class="w-5 h-5 text-brand-neon"></i>
+          <h3 class="font-display font-bold text-base text-white uppercase">Admin Code Gate</h3>
+        </div>
+        <button onclick="closeAdminAuthModal()" class="text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-gray-400 mb-4">Enter the admin access code to manage streetwear drops.</p>
+      <form onsubmit="verifyAdminCode(event)" class="space-y-3">
+        <input id="adminCodeInput" type="password" required placeholder="Enter admin code..." class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white focus:border-brand-neon outline-none">
+        <p id="adminAuthError" class="text-xs text-red-400 hidden">Wrong code. Access denied.</p>
+        <button type="submit" class="w-full bg-brand-neon text-black font-extrabold text-xs uppercase py-2.5 rounded-lg hover:brightness-95 transition-all">
+          UNLOCK ADMIN
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminDrawer" class="fixed inset-0 z-50 transform translate-x-full transition-transform duration-300">
+    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleAdminDrawer()"></div>
+    <div class="relative w-full max-w-2xl bg-brand-dark h-full ml-auto shadow-2xl flex flex-col justify-between border-l border-brand-border overflow-y-auto">
+      <div class="p-6 space-y-6">
+        <div class="flex items-center justify-between pb-4 border-b border-brand-border">
+          <div class="flex items-center space-x-2">
+            <i data-lucide="settings" class="w-5 h-5 text-brand-neon"></i>
+            <h3 class="font-display font-bold text-lg text-white uppercase">Admin Management Studio</h3>
+          </div>
+          <div class="flex items-center space-x-3">
+            <button onclick="lockAdminSession()" class="text-xs text-gray-400 hover:text-brand-neon underline">Lock</button>
+            <button onclick="toggleAdminDrawer()" class="text-gray-400 hover:text-white">
+              <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+
+        <form onsubmit="addAdminProduct(event)" class="bg-brand-card border border-brand-border rounded-xl p-5 space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-neon">Add New Streetwear Drop</h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Product Title</label>
+              <input id="adminTitle" type="text" required placeholder="ALPHA FOX Center Graphic Tee" class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-brand-accent outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Category</label>
+              <select id="adminCategory" class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-brand-accent outline-none">
+                <option value="tees">Oversized Tees</option>
+                <option value="hoodies">Hoodies & Sweats</option>
+                <option value="pants">Cargo & Pants</option>
+                <option value="accessories">Accessories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Price (TND)</label>
+              <input id="adminPrice" type="number" step="0.001" min="1" required placeholder="69.000" class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-brand-accent outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Badge (Optional)</label>
+              <input id="adminBadge" type="text" placeholder="DROP 01" class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-brand-accent outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Sizes (comma-separated)</label>
+              <input id="adminSizes" type="text" value="S, M, L, XL" class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-brand-accent outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Image URL</label>
+            <input id="adminImage" type="url" required placeholder="https://images.unsplash.com/..." class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-brand-accent outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Description</label>
+            <textarea id="adminDescription" rows="2" placeholder="Heavyweight 100% cotton oversized fit with centered ALPHA FOX print..." class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white focus:border-brand-accent outline-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-brand-neon text-black font-extrabold text-xs uppercase py-2.5 rounded-lg hover:brightness-95 transition-all">
+            + Publish Drop to Catalog
+          </button>
+        </form>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-300">Manage Catalog Items</h4>
+            <button onclick="resetCatalogDefaults()" class="text-[11px] text-gray-400 hover:text-brand-accent underline">Reset Default Drops</button>
+          </div>
+          <div id="adminProductList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-brand-card border border-brand-accent text-white text-xs font-bold px-4 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300">
+    <span id="toastMessage">Updated</span>
+  </div>
+
+  <!-- [PARTY 6] JavaScript State, Admin Auth, Catalog, Cart & UI Logic -->
+  <script>
+    const ADMIN_ACCESS_CODE = 'PATSHO'; // <-- Baddel el code mte3ek lehna
+    let adminUnlocked = false;
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'af-center-tee-01',
+        title: 'ALPHA FOX Center Emblem Oversized Tee',
+        category: 'tees',
+        price: 69.000,
+        originalPrice: 85.000,
+        badge: 'DROP 01',
+        sizes: ['S', 'M', 'L', 'XL'],
+        stock: 'In Stock — Heavyweight 280 GSM',
+        description: 'Boxy oversized fit crafted from 100% heavyweight cotton with a centered ALPHA FOX graphic chest print.',
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'af-hoodie-02',
+        title: 'ALPHA FOX Obsidian Boxy Hoodie',
+        category: 'hoodies',
+        price: 129.000,
+        originalPrice: null,
+        badge: 'HOT',
+        sizes: ['M', 'L', 'XL'],
+        stock: 'Low Stock — 6 left',
+        description: 'Drop-shoulder streetwear hoodie with double-lined hood, rib-knit cuffs, and brushed fleece interior.',
+        image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'af-cargo-03',
+        title: 'Urban Utility Parachute Cargo Pant',
+        category: 'pants',
+        price: 115.000,
+        originalPrice: 135.000,
+        badge: 'NEW',
+        sizes: ['S', 'M', 'L', 'XL'],
+        stock: 'In Stock',
+        description: 'Wide-leg ripstop cargo trousers with expandable bellows pockets and adjustable ankle drawcords.',
+        image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'af-cap-04',
+        title: 'Washed Chrome Street Cap',
+        category: 'accessories',
+        price: 39.000,
+        originalPrice: null,
+        badge: null,
+        sizes: ['ONE SIZE'],
+        stock: 'In Stock',
+        description: 'Distressed pigment-dyed 6-panel cap with high-density embroidery and strapback closure.',
+        image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    let products = JSON.parse(localStorage.getItem('alphafox_products')) || [...DEFAULT_PRODUCTS];
+    let cart = JSON.parse(localStorage.getItem('alphafox_cart')) || [];
+    let wishlist = JSON.parse(localStorage.getItem('alphafox_wishlist')) || [];
+
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let currentSort = 'default';
+    let discountRate = 0;
+    let quickViewProduct = null;
+    let selectedQuickViewSize = null;
+
+    const FREE_SHIPPING_THRESHOLD = 150;
+    const STANDARD_SHIPPING = 7;
+
+    function saveState() {
+      localStorage.setItem('alphafox_products', JSON.stringify(products));
+      localStorage.setItem('alphafox_cart', JSON.stringify(cart));
+      localStorage.setItem('alphafox_wishlist', JSON.stringify(wishlist));
+    }
+
+    function formatTND(amount) {
+      return `${Number(amount).toFixed(3)} TND`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    // Admin Code Protection
+    function requestAdminAccess() {
+      if (adminUnlocked) {
+        openAdminPanelDirectly();
+        return;
+      }
+      document.getElementById('adminAuthError').classList.add('hidden');
+      document.getElementById('adminCodeInput').value = '';
+      document.getElementById('adminAuthModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('adminCodeInput').focus(), 50);
+    }
+
+    function closeAdminAuthModal() {
+      document.getElementById('adminAuthModal').classList.add('hidden');
+    }
+
+    function verifyAdminCode(e) {
+      e.preventDefault();
+      const entered = document.getElementById('adminCodeInput').value.trim();
+      if (entered === ADMIN_ACCESS_CODE) {
+        adminUnlocked = true;
+        closeAdminAuthModal();
+        openAdminPanelDirectly();
+        showToast('Admin unlocked');
+      } else {
+        document.getElementById('adminAuthError').classList.remove('hidden');
+      }
+    }
+
+    function openAdminPanelDirectly() {
+      renderAdminProducts();
+      document.getElementById('adminDrawer').classList.remove('translate-x-full');
+    }
+
+    function toggleAdminDrawer() {
+      const drawer = document.getElementById('adminDrawer');
+      const isClosed = drawer.classList.contains('translate-x-full');
+      if (isClosed) {
+        requestAdminAccess();
+      } else {
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function lockAdminSession() {
+      adminUnlocked = false;
+      document.getElementById('adminDrawer').classList.add('translate-x-full');
+      showToast('Admin session locked');
+    }
+
+    // Catalog & Filtering
+    function renderCatalog() {
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+      const countLabel = document.getElementById('productCountLabel');
+
+      let filtered = products.filter(p => {
+        const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+        const q = currentSearch.trim().toLowerCase();
+        const matchesSearch = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (currentSort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      if (currentSort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      if (currentSort === 'name') filtered.sort((a, b) => a.title.localeCompare(b.title));
+
+      countLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'drop' : 'drops'}`;
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const isWished = wishlist.includes(p.id);
+        return `
+          <div class="group bg-brand-card border border-brand-border rounded-xl overflow-hidden flex flex-col justify-between hover:border-brand-accent/70 transition-all">
+            <div class="relative aspect-square bg-brand-dark overflow-hidden">
+              <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              ${p.badge ? `<span class="absolute top-3 left-3 bg-brand-accent text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded">${p.badge}</span>` : ''}
+              <button onclick="toggleWishlist('${p.id}')" aria-label="Save item" class="absolute top-3 right-3 p-2 rounded-full bg-black/60 hover:bg-brand-accent text-white transition-colors">
+                <i data-lucide="heart" class="w-4 h-4 ${isWished ? 'fill-brand-accent text-brand-accent' : ''}"></i>
+              </button>
+            </div>
+
+            <div class="p-4 flex flex-col flex-grow justify-between space-y-4">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider text-brand-neon font-bold mb-1">${p.category}</div>
+                <h3 class="font-bold text-sm text-white line-clamp-1">${p.title}</h3>
+                <div class="flex items-baseline space-x-2 mt-1">
+                  <span class="text-brand-accent font-bold text-sm">${formatTND(p.price)}</span>
+                  ${p.originalPrice ? `<span class="text-xs text-gray-500 line-through">${formatTND(p.originalPrice)}</span>` : ''}
+                </div>
+              </div>
+
+              <div class="flex space-x-2">
+                <button onclick="openQuickView('${p.id}')" class="flex-1 bg-brand-dark hover:bg-brand-border border border-brand-border text-gray-200 text-xs font-bold py-2.5 rounded-lg uppercase transition-colors">
+                  Quick View
+                </button>
+                <button onclick="addToCart('${p.id}', '${p.sizes[0] || 'M'}')" class="px-3.5 bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold py-2.5 rounded-lg uppercase transition-colors">
+                  + Bag
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.remove('bg-brand-accent', 'text-white');
+        btn.classList.add('text-gray-400');
+      });
+      const activeBtn = document.getElementById(`btn-cat-${cat}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-brand-accent', 'text-white');
+        activeBtn.classList.remove('text-gray-400');
+      }
+      renderCatalog();
+    }
+
+    function applySorting() {
+      currentSort = document.getElementById('sortSelect').value;
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      currentSearch = '';
+      document.getElementById('searchFilterIndicator').classList.add('hidden');
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      currentCategory = 'all';
+      currentSearch = '';
+      currentSort = 'default';
+      document.getElementById('sortSelect').value = 'default';
+      document.getElementById('searchFilterIndicator').classList.add('hidden');
+      filterCategory('all');
+    }
+
+    // Quick View
+    function openQuickView(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      quickViewProduct = p;
+      selectedQuickViewSize = p.sizes[0] || 'M';
+
+      document.getElementById('qvImage').src = p.image;
+      document.getElementById('qvImage').alt = p.title;
+      document.getElementById('qvBadge').textContent = p.badge || 'DROP';
+      document.getElementById('qvBadge').classList.toggle('hidden', !p.badge);
+      document.getElementById('qvCategory').textContent = p.category;
+      document.getElementById('qvTitle').textContent = p.title;
+      document.getElementById('qvPrice').textContent = formatTND(p.price);
+      document.getElementById('qvOriginalPrice').textContent = p.originalPrice ? formatTND(p.originalPrice) : '';
+      document.getElementById('qvDescription').textContent = p.description;
+      document.getElementById('qvStock').textContent = p.stock || 'In Stock';
+
+      document.getElementById('qvSizesContainer').innerHTML = p.sizes.map(sz => `
+        <button type="button" onclick="selectQvSize('${sz}')" class="qv-size-btn px-3 py-1.5 text-xs font-bold rounded border ${sz === selectedQuickViewSize ? 'bg-brand-accent border-brand-accent text-white' : 'bg-brand-card border-brand-border text-gray-300'}">${sz}</button>
+      `).join('');
+
+      document.getElementById('quickViewModal').classList.remove('hidden');
+    }
+
+    function selectQvSize(sz) {
+      selectedQuickViewSize = sz;
+      document.querySelectorAll('.qv-size-btn').forEach(btn => {
+        const active = btn.textContent === sz;
+        btn.classList.toggle('bg-brand-accent', active);
+        btn.classList.toggle('border-brand-accent', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-brand-card', !active);
+        btn.classList.toggle('border-brand-border', !active);
+        btn.classList.toggle('text-gray-300', !active);
+      });
+    }
+
+    function closeQuickView() {
+      document.getElementById('quickViewModal').classList.add('hidden');
+    }
+
+    function addQuickViewToCart() {
+      if (!quickViewProduct) return;
+      addToCart(quickViewProduct.id, selectedQuickViewSize);
+      closeQuickView();
+    }
+
+    // Cart
+    function addToCart(productId, size = 'M') {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find(item => item.id === productId && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: productId, size, qty: 1 });
+      }
+      saveState();
+      renderCart();
+      showToast(`Added "${prod.title}" (${size}) to bag`);
+    }
+
+    function updateCartQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveState();
+      renderCart();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      if (code === 'STREET10') {
+        discountRate = 0.10;
+        showToast('10% promo code STREET10 applied!');
+      } else {
+        discountRate = 0;
+        showToast('Invalid promo code. Try STREET10.');
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cartItemsList');
+      const countBadge = document.getElementById('cartCountBadge');
+      countBadge.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+
+      if (!cart.length) {
+        list.innerHTML = `<p class="text-center text-xs text-gray-500 py-10">Your bag is currently empty.</p>`;
+      } else {
+        list.innerHTML = cart.map((item, idx) => {
+          const prod = products.find(p => p.id === item.id);
+          if (!prod) return '';
+          return `
+            <div class="flex items-center justify-between bg-brand-card border border-brand-border p-3 rounded-xl gap-3">
+              <img src="${prod.image}" alt="${prod.title}" class="w-14 h-14 rounded-lg object-cover">
+              <div class="flex-grow min-w-0">
+                <div class="text-xs font-bold text-white truncate">${prod.title}</div>
+                <div class="text-[11px] text-gray-400">Size: ${item.size} • ${formatTND(prod.price)}</div>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded bg-brand-dark border border-brand-border text-xs font-bold">-</button>
+                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded bg-brand-dark border border-brand-border text-xs font-bold">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const subtotal = cart.reduce((sum, item) => {
+        const prod = products.find(p => p.id === item.id);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+
+      const discount = subtotal * discountRate;
+      const discountedSubtotal = subtotal - discount;
+      const shipping = subtotal === 0 || discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING;
+      const total = discountedSubtotal + shipping;
+
+      const pct = Math.min(100, Math.round((discountedSubtotal / FREE_SHIPPING_THRESHOLD) * 100));
+      document.getElementById('freeShippingBar').style.width = `${pct}%`;
+      document.getElementById('freeShippingPercentage').textContent = `${pct}%`;
+      document.getElementById('freeShippingText').textContent = discountedSubtotal >= FREE_SHIPPING_THRESHOLD
+        ? 'Unlocked: Free Delivery across Tunisia!'
+        : `Spend ${Math.max(0, FREE_SHIPPING_THRESHOLD - discountedSubtotal).toFixed(0)} TND more for Free Delivery`;
+
+      document.getElementById('cartSubtotal').textContent = formatTND(subtotal);
+      document.getElementById('cartDiscount').textContent = `-${formatTND(discount)}`;
+      document.getElementById('cartShipping').textContent = formatTND(shipping);
+      document.getElementById('cartTotal').textContent = formatTND(total);
+      document.getElementById('checkoutTotal').textContent = formatTND(total);
+    }
+
+    // Wishlist
+    function toggleWishlist(productId) {
+      const idx = wishlist.indexOf(productId);
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        showToast('Removed from wishlist');
+      } else {
+        wishlist.push(productId);
+        showToast('Saved to wishlist');
+      }
+      saveState();
+      updateWishlistUI();
+      renderCatalog();
+    }
+
+    function updateWishlistUI() {
+      const badge = document.getElementById('wishlistBadge');
+      badge.textContent = wishlist.length;
+      badge.classList.toggle('hidden', wishlist.length === 0);
+
+      const list = document.getElementById('wishlistItemsList');
+      if (!wishlist.length) {
+        list.innerHTML = `<p class="text-center text-xs text-gray-500 py-10">No saved items yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = wishlist.map(id => {
+        const p = products.find(item => item.id === id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center justify-between bg-brand-card border border-brand-border p-3 rounded-xl gap-3">
+            <img src="${p.image}" alt="${p.title}" class="w-12 h-12 rounded-lg object-cover">
+            <div class="flex-grow min-w-0">
+              <div class="text-xs font-bold text-white truncate">${p.title}</div>
+              <div class="text-[11px] text-brand-accent font-bold">${formatTND(p.price)}</div>
+            </div>
+            <button onclick="addToCart('${p.id}', '${p.sizes[0] || 'M'}')" class="bg-brand-accent text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Add</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Drawers, Search & Checkout
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('-translate-x-full');
+    }
+
+    function toggleCartDrawer() {
+      document.getElementById('cartDrawer').classList.toggle('translate-x-full');
+    }
+
+    function toggleWishlistDrawer() {
+      updateWishlistUI();
+      document.getElementById('wishlistDrawer').classList.toggle('translate-x-full');
+    }
+
+    function toggleSearchModal() {
+      const modal = document.getElementById('searchModal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(() => document.getElementById('searchModalInput').focus(), 50);
+      }
+    }
+
+    function runModalSearch() {
+      const val = document.getElementById('searchModalInput').value.trim();
+      currentSearch = val;
+      toggleSearchModal();
+      const indicator = document.getElementById('searchFilterIndicator');
+      if (val) {
+        document.getElementById('searchKeyword').textContent = val;
+        indicator.classList.remove('hidden');
+      } else {
+        indicator.classList.add('hidden');
+      }
+      renderCatalog();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openCheckoutModal() {
+      if (!cart.length) {
+        showToast('Your bag is empty!');
+        return;
+      }
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      cart = [];
+      discountRate = 0;
+      saveState();
+      renderCart();
+      closeCheckoutModal();
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+      showToast('Order placed! Cash on delivery confirmed.');
+      e.target.reset();
+    }
+
+    // Admin CRUD
+    function renderAdminProducts() {
+      const container = document.getElementById('adminProductList');
+      container.innerHTML = products.map(p => `
+        <div class="flex items-center justify-between bg-brand-card border border-brand-border p-3 rounded-lg text-xs">
+          <div class="truncate pr-3">
+            <span class="font-bold text-white">${p.title}</span>
+            <span class="text-gray-400 ml-2">(${p.category} • ${formatTND(p.price)})</span>
+          </div>
+          <button onclick="deleteAdminProduct('${p.id}')" class="text-red-400 hover:text-red-300 font-bold shrink-0">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function addAdminProduct(e) {
+      e.preventDefault();
+      if (!adminUnlocked) return;
+
+      const title = document.getElementById('adminTitle').value.trim();
+      const category = document.getElementById('adminCategory').value;
+      const price = parseFloat(document.getElementById('adminPrice').value);
+      const badge = document.getElementById('adminBadge').value.trim() || null;
+      const sizes = document.getElementById('adminSizes').value.split(',').map(s => s.trim()).filter(Boolean);
+      const image = document.getElementById('adminImage').value.trim();
+      const description = document.getElementById('adminDescription').value.trim() || 'Limited streetwear release.';
+
+      products.unshift({
+        id: `drop-${Date.now()}`,
+        title,
+        category,
+        price,
+        originalPrice: null,
+        badge,
+        sizes: sizes.length ? sizes : ['S', 'M', 'L', 'XL'],
+        stock: 'In Stock',
+        description,
+        image
+      });
+
+      saveState();
+      renderCatalog();
+      renderAdminProducts();
+      e.target.reset();
+      showToast('New drop published to catalog!');
+    }
+
+    function deleteAdminProduct(id) {
+      if (!adminUnlocked) return;
+      products = products.filter(p => p.id !== id);
+      saveState();
+      renderCatalog();
+      renderAdminProducts();
+      showToast('Product removed');
+    }
+
+    function resetCatalogDefaults() {
+      if (!adminUnlocked) return;
+      products = [...DEFAULT_PRODUCTS];
+      saveState();
+      renderCatalog();
+      renderAdminProducts();
+      showToast('Catalog reset to default drops');
+    }
+
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      showToast('Subscribed to VIP drop alerts!');
+      e.target.reset();
+    }
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    lucide.createIcons();
+    renderCatalog();
+    renderCart();
+    updateWishlistUI();
+    // =====================================================================
+// ALPHA FOX - ORDER NOTIFICATIONS (Email + WhatsApp)
+// Hedha houwa el block elli yet7at blaset `function submitOrder(e) {...}` el9dima.
+// =====================================================================
+
+// Email elli bech tjik fih el commandet (beddlou b email mte3ek el vrai)
+const ORDER_EMAIL = 'YOUR-EMAIL@gmail.com';
+
+// Numéro WhatsApp mte3ek: code el pays (216) + numéro, bla "+" w bla fragh
+const WHATSAPP_NUMBER = '21646918366';
+
+// Fonction tetnadha ki el client yenzel "CONFIRM & PLACE ORDER"
+function submitOrder(e) {
+  // Yemna3 el page men reload (comportement par défaut mte3 formulaire)
+  e.preventDefault();
+
+  // Ken el cart fergha, ma na3mlou chay
+  if (!cart.length) {
+    showToast('Your bag is empty!');
+    return;
+  }
+
+  // "form" = el formulaire elli tsabbit
+  const form = e.target;
+
+  // Njam3ou ma3loumet el client men el champs mte3 el formulaire
+  const customer = {
+    // awwel input text = el esm
+    name: form.querySelector('input[type="text"]').value.trim(),
+    // input tel = numéro téléphone
+    phone: form.querySelector('input[type="tel"]').value.trim(),
+    // select = el wilaya
+    governorate: form.querySelector('select').value,
+    // textarea = el adresse
+    address: form.querySelector('textarea').value.trim()
+  };
+
+  // subtotal = mجموع el produits 9bal discount w shipping
+  let subtotal = 0;
+
+  // Nebnou satr l9ol produit fil cart
+  const lines = cart.map(item => {
+    // Nlawjou 3al produit fil catalogue bel id
+    const p = products.find(x => x.id === item.id);
+    // Ken el produit tfasakh men el catalogue, nتخطاه
+    if (!p) return '';
+    // Prix el satr = prix * quantité
+    const lineTotal = p.price * item.qty;
+    // Nزيdou 3al subtotal
+    subtotal += lineTotal;
+    // Satr jehez: esm | size | quantité | prix
+    return `- ${p.title} | Size: ${item.size} | Qty: ${item.qty} | ${formatTND(lineTotal)}`;
+  }).filter(Boolean); // Nشيlou el satour el fergha
+
+  // Discount (STREET10 = 10%), discountRate mawjouda fou9
+  const discount = subtotal * discountRate;
+  // Prix ba3d discount
+  const afterDiscount = subtotal - discount;
+  // Shipping m3ejjen ken el prix >= 150 TND, sinon 7 TND
+  const shipping = afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING;
+  // Total final elli yخلless el client
+  const total = afterDiscount + shipping;
+
+  // El message elli yetba3ath (nafs el texte lel WhatsApp w lel email)
+  const message =
+`NEW ORDER - ALPHA FOX
+
+Name: ${customer.name}
+Phone: ${customer.phone}
+Governorate: ${customer.governorate}
+Address: ${customer.address}
+
+Items:
+${lines.join('\n')}
+
+Subtotal: ${formatTND(subtotal)}
+Discount: -${formatTND(discount)}
+Shipping: ${formatTND(shipping)}
+TOTAL: ${formatTND(total)}
+Payment: Cash on Delivery`;
+
+  // --- WHATSAPP ---
+  // Nefta7ou WhatsApp b message jehez. encodeURIComponent ysa77a7 el 7rouf w el espaces fil lien.
+  // Nعamlouha 9bal el email bech el navigateur ma yblokihch el fenêtre.
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+
+  // --- EMAIL (FormSubmit.co, gratuit) ---
+  // Nab3thou el commande lel service, w houwa yab3athha lel email mte3ek
+  fetch(`https://formsubmit.co/ajax/${ORDER_EMAIL}`, {
+    method: 'POST', // na3mlou envoi
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, // n9ou-lou: bel JSON
+    body: JSON.stringify({
+      _subject: `New order from ${customer.name} - ${formatTND(total)}`, // Sujet el email
+      _template: 'table', // Email yetjem3 fi jedwel
+      name: customer.name,
+      phone: customer.phone,
+      governorate: customer.governorate,
+      address: customer.address,
+      items: lines.join('\n'),
+      total: formatTND(total)
+    })
+  }).catch(() => showToast('Email failed, but WhatsApp order is ready')); // Ken fama moshkla fil internet
+
+  // --- TANDHIF BA3D EL COMMANDE ---
+  cart = [];                 // Nfarghou el cart
+  discountRate = 0;          // Nraj3ou el discount 0
+  saveState();               // Nsajlou el état el jdid fil navigateur
+  renderCart();              // Nعاwdou nرسmou el cart (twalli fergha)
+  closeCheckoutModal();      // Nسekrou fenêtre el commande
+  document.getElementById('cartDrawer').classList.add('translate-x-full'); // Nسekrou el cart
+  showToast('Order placed! Cash on delivery confirmed.'); // Message nجاح
+  form.reset();              // Nfarghou el formulaire
+}
+  </script>
+</body>
+</html>
